@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Edit User')
+@section('title', 'Edit Administrator Account')
 
 @section('content')
     <div class="max-w-3xl mx-auto">
@@ -14,7 +14,7 @@
                 </div>
             </div>
             <div class="mt-5 md:mt-0 md:col-span-2">
-                <form action="{{ route('users.update', $user) }}" method="POST" class="shadow sm:rounded-md sm:overflow-hidden bg-white">
+                <form action="{{ route('users.update', $user) }}" method="POST" enctype="multipart/form-data" class="shadow sm:rounded-md sm:overflow-hidden bg-white">
                     @csrf
                     @method('PUT')
                     <div class="px-4 py-5 space-y-6 sm:p-6">
@@ -76,6 +76,27 @@
                                 <label for="password_confirmation" class="block text-sm font-medium text-gray-700">Confirm New Password</label>
                                 <input type="password" name="password_confirmation" id="password_confirmation" class="mt-1 focus:ring-green-500 focus:border-green-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
                             </div>
+                        </div>
+
+                        <!-- Profile Picture -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Profile Picture</label>
+                            <div class="mt-1 flex items-center">
+                                <span class="inline-block h-12 w-12 rounded-full overflow-hidden bg-gray-100 border border-gray-200">
+                                    @if($user->profile_picture)
+                                        <img src="{{ asset('storage/' . $user->profile_picture) }}" alt="Profile" class="h-full w-full object-cover">
+                                    @else
+                                        <svg class="h-full w-full text-gray-300" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M24 20.993V24H0v-2.996A14.977 14.977 0 0112.004 15c4.904 0 9.26 2.354 11.996 5.993zM16.002 8.999a4 4 0 11-8 0 4 4 0 018 0z" />
+                                        </svg>
+                                    @endif
+                                </span>
+                                <input type="file" name="profile_picture" id="profile_picture" class="ml-5 bg-white py-2 px-3 border border-gray-300 rounded-md shadow-sm text-sm leading-4 font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500" accept="image/*">
+                            </div>
+                            @if($user->profile_picture)
+                                <p class="mt-2 text-xs text-gray-500">Current: {{ basename($user->profile_picture) }}</p>
+                            @endif
+                            @error('profile_picture') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
                         </div>
 
                     </div>

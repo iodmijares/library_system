@@ -46,6 +46,19 @@
                 </div>
             </div>
 
+            <!-- Username -->
+            <div class="sm:col-span-6">
+                <label for="username" class="block text-sm font-medium text-gray-700">Username</label>
+                <div class="mt-1">
+                    <input type="text" name="username" id="username" autocomplete="username" required
+                        class="shadow-sm focus:ring-green-500 focus:border-green-500 block w-full sm:text-sm border-gray-300 rounded-md @error('username') border-red-300 text-red-900 placeholder-red-300 focus:ring-red-500 focus:border-red-500 @enderror"
+                        value="{{ old('username') }}">
+                </div>
+                @error('username')
+                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+
             <!-- Email -->
             <div class="sm:col-span-6">
                 <label for="email" class="block text-sm font-medium text-gray-700">Email address</label>

@@ -21,10 +21,11 @@ class TransactionController extends Controller
                      ->get();
 
         // Get currently active borrowings for display
+        // Get currently active borrowings for display
         $activeBorrowings = Transaction::with(['student', 'book'])
                                        ->where('status', 'borrowed')
                                        ->latest('date_borrowed')
-                                       ->get();
+                                       ->paginate(10);
 
         return view('transactions.borrow', compact('students', 'books', 'activeBorrowings'));
     }
@@ -72,10 +73,11 @@ class TransactionController extends Controller
     public function returnForm()
     {
         // FIX: Fetch active borrowings to populate the table in the view
+        // Get currently active borrowings for display
         $activeBorrowings = Transaction::with(['student', 'book'])
                                        ->where('status', 'borrowed')
                                        ->latest('date_borrowed')
-                                       ->get();
+                                       ->paginate(10);
 
         return view('transactions.return', compact('activeBorrowings'));
     }

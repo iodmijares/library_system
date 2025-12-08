@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Storage;
 
 class UserController extends Controller
 {
@@ -51,10 +52,15 @@ class UserController extends Controller
             'username' => ['required', 'string', 'max:255', 'unique:users'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'confirmed', 'min:8'],
+            'profile_picture' => ['nullable', 'image', 'max:2048'],
         ]);
 
         if (empty($validated['user_id'])) {
             $validated['user_id'] = $this->generateUserId();
+        }
+
+        if ($request->hasFile('profile_picture')) {
+            $validated['profile_picture'] = $request->file('profile_picture')->store('profiles', 'public');
         }
 
         $validated['password'] = Hash::make($validated['password']);
@@ -85,10 +91,19 @@ class UserController extends Controller
             'username' => ['required', 'string', 'max:255', Rule::unique('users')->ignore($user->id)],
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
             'password' => ['nullable', 'confirmed', 'min:8'],
+            'profile_picture' => ['nullable', 'image', 'max:2048'],
         ]);
 
         if (empty($validated['user_id'])) {
             $validated['user_id'] = $this->generateUserId();
+        }
+
+        if ($request->hasFile('profile_picture')) {
+            // Delete old profile picture if exists
+            if ($user->profile_picture && Storage::disk('public')->exists($user->profile_picture)) {
+                Storage::disk('public')->delete($user->profile_picture);
+            }
+            $validated['profile_picture'] = $request->file('profile_picture')->store('profiles', 'public');
         }
 
         if (filled($validated['password'])) {

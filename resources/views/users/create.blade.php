@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Add New User')
+@section('title', 'Add New Administrator Account')
 
 @section('content')
     <div class="max-w-3xl mx-auto">
@@ -14,7 +14,7 @@
                 </div>
             </div>
             <div class="mt-5 md:mt-0 md:col-span-2">
-                <form action="{{ route('users.store') }}" method="POST" class="shadow sm:rounded-md sm:overflow-hidden bg-white">
+                <form action="{{ route('users.store') }}" method="POST" enctype="multipart/form-data" class="shadow sm:rounded-md sm:overflow-hidden bg-white">
                     @csrf
                     <div class="px-4 py-5 space-y-6 sm:p-6">
                         
@@ -41,6 +41,11 @@
 
                         <!-- Identity Fields -->
                         <div class="grid grid-cols-6 gap-6">
+                            <div class="col-span-6 sm:col-span-3">
+                                <label for="username" class="block text-sm font-medium text-gray-700">Username</label>
+                                <input type="text" name="username" id="username" value="{{ old('username') }}" class="mt-1 focus:ring-green-500 focus:border-green-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md" required>
+                                @error('username') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                            </div>
                         </div>
 
                         <div class="grid grid-cols-6 gap-6">
@@ -63,6 +68,20 @@
                                 <label for="password_confirmation" class="block text-sm font-medium text-gray-700">Confirm Password</label>
                                 <input type="password" name="password_confirmation" id="password_confirmation" class="mt-1 focus:ring-green-500 focus:border-green-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md" required>
                             </div>
+                        </div>
+
+                        <!-- Profile Picture -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Profile Picture</label>
+                            <div class="mt-1 flex items-center">
+                                <span class="inline-block h-12 w-12 rounded-full overflow-hidden bg-gray-100">
+                                    <svg class="h-full w-full text-gray-300" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M24 20.993V24H0v-2.996A14.977 14.977 0 0112.004 15c4.904 0 9.26 2.354 11.996 5.993zM16.002 8.999a4 4 0 11-8 0 4 4 0 018 0z" />
+                                    </svg>
+                                </span>
+                                <input type="file" name="profile_picture" id="profile_picture" class="ml-5 bg-white py-2 px-3 border border-gray-300 rounded-md shadow-sm text-sm leading-4 font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500" accept="image/*">
+                            </div>
+                            @error('profile_picture') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
                         </div>
 
                     </div>

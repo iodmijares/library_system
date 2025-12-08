@@ -23,6 +23,7 @@ class RegisterController extends Controller
             'firstname' => 'required|string|max:255',
             'middlename' => 'nullable|string|max:255',
             'lastname' => 'required|string|max:255',
+            'username' => 'required|string|max:255|unique:users', // Added username validation
             'email' => 'required|email|unique:users,email',
             'password' => 'required|string|confirmed|min:6',
             'profile_picture' => 'nullable|image|max:2048',
@@ -33,9 +34,17 @@ class RegisterController extends Controller
         }
 
         $data['password'] = Hash::make($data['password']);
-        $data['user_id'] = 'U' . strtoupper(Str::random(6));
-        // generate username from email prefix
-        $data['username'] = explode('@', $data['email'])[0];
+        
+        // Generate unique user_id
+        $prefix = date('Y');
+        do {
+            $random = str_pad(mt_rand(1, 9999), 4, '0', STR_PAD_LEFT);
+            $userId = $prefix . '-' . $random;
+        } while (User::where('user_id', $userId)->exists());
+        
+        $data['user_id'] = $userId;
+
+        // Removed the line generating username from email prefix
 
         $user = User::create($data);
 

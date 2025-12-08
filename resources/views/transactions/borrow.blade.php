@@ -171,5 +171,9 @@
                 </table>
             </div>
         </div>
+        <!-- Pagination -->
+        <div class="mt-4">
+            {{ $activeBorrowings->links() }}
+        </div>
     </div>
 @endsection
