@@ -30,6 +30,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('categories', CategoryController::class)->except(['show']);
     Route::resource('books', BookController::class)->except(['show']);
     Route::resource('students', StudentController::class);
+    Route::resource('users', \App\Http\Controllers\UserController::class)->except(['show']);
 
     Route::get('transactions/borrow', [TransactionController::class, 'borrowForm'])->name('transactions.borrowForm');
     Route::post('transactions/borrow', [TransactionController::class, 'borrow'])->name('transactions.borrow');
